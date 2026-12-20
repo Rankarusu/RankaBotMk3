@@ -4,11 +4,10 @@ FROM node:lts as build
 WORKDIR /app
 COPY package.json ./
 COPY package-lock.json ./
-COPY patches ./patches
 COPY prisma ./prisma
 COPY config ./config
 
-RUN npm install
+RUN npm ci
 COPY . .
 
 RUN npm run build
@@ -19,11 +18,10 @@ FROM node:lts
 WORKDIR /app
 COPY package.json ./
 COPY package-lock.json ./
-COPY patches ./patches
 COPY prisma ./prisma
 COPY config ./config
 
-RUN npm install --omit=dev
+RUN npm ci --omit=dev
 COPY --from=build /app/dist dist
 #build our database models
 RUN npm run prisma:gen

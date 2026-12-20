@@ -23,4 +23,6 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: rankarusu/rankabotmk3:latest
+          tags: |
+            rankarusu/rankabotmk3:latest
+            rankarusu/rankabotmk3:${{ github.ref_name }}

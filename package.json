@@ -47,7 +47,8 @@
     "oo-ascii-tree": "^1.143.0",
     "pino": "^10.4.0",
     "pino-pretty": "^13.2.0",
-    "pokenode-ts": "^5.0.3"
+    "pokenode-ts": "^5.0.3",
+    "prisma": "^5.22.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
@@ -67,7 +68,6 @@
     "jest": "^30.5.2",
     "jest-create-mock-instance": "^2.0.0",
     "prettier": "^2.8.8",
-    "prisma": "^5.22.0",
     "shelljs": "^0.10.0",
     "standard-version": "^9.5.0",
     "ts-jest": "^29.4.15",

@@ -14,13 +14,13 @@ jobs:
     env:
       DB_PASSWORD: test
 
-    container: node:lts
+    container: node:24
     # Service containers to run with `container-job`
     services:
       # Label used to access the service container
       db:
         # Docker Hub image
-        image: postgres
+        image: postgres:18
         # Provide the password for postgres
         env:
           POSTGRES_PASSWORD: test
@@ -45,6 +45,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
 
       - name: Generate Prisma Client
         run: npm run prisma:gen

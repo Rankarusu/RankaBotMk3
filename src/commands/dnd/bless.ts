@@ -9,7 +9,6 @@ export class BlessCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'bless',
     description: 'remind yourself that you have bless up',
-    dm_permission: true,
   };
 
   // cooldown?: RateLimiter;

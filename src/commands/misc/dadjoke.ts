@@ -11,7 +11,6 @@ export class DadJokeCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'dadjoke',
     description: 'post a dad joke',
-    dm_permission: true,
   };
 
   public usage = () => this.mention();

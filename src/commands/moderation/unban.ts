@@ -9,13 +9,18 @@ import {
 } from 'discord.js';
 import { UnbanError, UserNotBannedError } from '../../models';
 import { EmbedUtils, InteractionUtils } from '../../utils';
-import { Command, CommandCategory, CommandDeferType } from '../command';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '../command';
 
 export class UnbanCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'unban',
     description: 'unban a user from the server',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'user-id',

@@ -11,7 +11,6 @@ export class FactCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'fact',
     description: 'post a random fact',
-    dm_permission: true,
   };
 
   public usage = () => this.mention();

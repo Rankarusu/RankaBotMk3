@@ -69,7 +69,6 @@ export class UwuifyCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'uwuify',
     description: 'make your text more uwu',
-    dm_permission: true,
     options: [
       {
         name: 'text',

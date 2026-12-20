@@ -9,7 +9,12 @@ import {
 } from 'discord.js';
 import { InvalidBanTargetError, UnbannableUserError } from '../../models';
 import { EmbedUtils, InteractionUtils } from '../../utils';
-import { Command, CommandCategory, CommandDeferType } from '../command';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '../command';
 
 const Config = require('../../../config/config.json');
 
@@ -17,7 +22,7 @@ export class BanCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'ban',
     description: 'ban a user from the server',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'user',
@@ -72,7 +77,10 @@ export class BanCommand extends Command {
     }
 
     const embed = this.createdBanEmbed(member, deleteMessageDays, reason);
-    member.ban({ deleteMessageDays, reason });
+    member.ban({
+      deleteMessageSeconds: deleteMessageDays * 24 * 60 * 60,
+      reason,
+    });
     await InteractionUtils.send(interaction, embed);
   }
 

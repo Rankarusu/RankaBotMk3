@@ -11,7 +11,6 @@ export class RollCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'roll',
     description: 'roll polyhedral dice',
-    dm_permission: true,
     options: [
       {
         name: 'dice',

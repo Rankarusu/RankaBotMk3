@@ -123,7 +123,6 @@ export class DexCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'dex',
     description: 'get information about pokemon',
-    dm_permission: true,
     options: [
       {
         name: 'pokemon',

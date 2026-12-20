@@ -23,7 +23,6 @@ export class HelpCommand extends Command {
     name: 'help',
     description:
       'get an overview of all commands or further details on a specific one',
-    dm_permission: true,
     default_member_permissions: undefined,
     options: [
       {

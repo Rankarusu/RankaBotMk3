@@ -7,7 +7,6 @@ export class CoinflipCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'coinflip',
     description: 'flip a coin',
-    dm_permission: true,
   };
 
   // cooldown?: RateLimiter;

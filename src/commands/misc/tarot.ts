@@ -16,7 +16,6 @@ export class TarotCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'tarot',
     description: 'draw or search for tarot cards',
-    dm_permission: true,
     options: [
       {
         name: 'draw',

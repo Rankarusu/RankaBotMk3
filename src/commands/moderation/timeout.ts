@@ -15,13 +15,18 @@ import {
   TimeParseError,
 } from '../../models';
 import { DateUtils, EmbedUtils, InteractionUtils } from '../../utils';
-import { Command, CommandCategory, CommandDeferType } from '../command';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '../command';
 
 export class TimeoutCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'timeout',
     description: 'disable text communication for a user',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'user',

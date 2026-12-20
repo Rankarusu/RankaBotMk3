@@ -7,7 +7,6 @@ export class PingCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'ping',
     description: 'pong!',
-    dm_permission: true,
   };
 
   // cooldown?: RateLimiter;

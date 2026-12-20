@@ -21,7 +21,12 @@ import {
   EmbedUtils,
   InteractionUtils,
 } from '../../utils';
-import { Command, CommandCategory, CommandDeferType } from '../command';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '../command';
 
 const allowedTypes = [
   'image/png',
@@ -36,7 +41,7 @@ export class StickerCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'sticker',
     description: 'save and post custom stickers on your server',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'post',

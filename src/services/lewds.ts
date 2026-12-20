@@ -40,7 +40,7 @@ class Lewds extends Scheduler {
         this.next = '';
       }
 
-      const lewds = await RedditUtils.fetchPosts(this.next);
+      const lewds = await RedditUtils.fetchPosts(url, this.next, limit);
       this.next = lewds.data.after;
       this.lewds.push(...RedditUtils.getPostList(lewds));
     });

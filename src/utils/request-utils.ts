@@ -19,6 +19,7 @@ export class RequestUtils {
       },
     });
 
-    return response.data;
+    // the booru APIs return a plain string when there are no results
+    return Array.isArray(response.data) ? response.data : [];
   }
 }

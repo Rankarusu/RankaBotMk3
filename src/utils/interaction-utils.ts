@@ -104,7 +104,7 @@ export class InteractionUtils {
       return { content };
     } else if (content instanceof EmbedBuilder) {
       return { embeds: [content] };
-    } else if (content instanceof Array<EmbedBuilder>) {
+    } else if (Array.isArray(content)) {
       return { embeds: content };
     } else {
       return content;

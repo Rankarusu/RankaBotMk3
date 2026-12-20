@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */ //needed because we eventually pass errors to the logger which assume any type
 import { DiscordAPIError } from 'discord.js';
-import { Response } from 'node-fetch';
 import pino from 'pino';
 
 const logger = pino({
@@ -29,15 +28,15 @@ export class Logger {
       return;
     }
     //in case we want to monitor an object, we can just put it into the log as well
-    logger.info(msg, obj);
+    logger.info(obj as object, msg);
   }
 
   public static warn(msg: string, obj?: any): void {
     if (!obj) {
-      logger.warn(msg, obj);
+      logger.warn(msg);
       return;
     }
-    logger.warn(msg);
+    logger.warn(obj as object, msg);
   }
 
   public static async error(msg: string, obj?: any): Promise<void> {
@@ -66,7 +65,7 @@ export class Logger {
           path: obj.url,
           status: obj.status,
           statusName: obj.statusText,
-          headers: obj.headers.raw(),
+          headers: Object.fromEntries(obj.headers.entries()),
           body: resText,
         })
         .error(msg);
@@ -82,7 +81,7 @@ export class Logger {
         })
         .error(obj, msg);
     } else {
-      logger.error(obj, msg);
+      logger.error(obj as object, msg);
     }
   }
 }

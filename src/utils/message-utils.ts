@@ -26,7 +26,10 @@ export class MessageUtils {
   ): Promise<Message> {
     try {
       const options: BaseMessageOptions = this.setContent(content);
-      return await target.send(options);
+      if ('send' in target) {
+        return await target.send(options);
+      }
+      throw new Error('The target channel does not support sending messages.');
     } catch (error) {
       if (
         error instanceof DiscordAPIError &&
@@ -51,7 +54,7 @@ export class MessageUtils {
       return { content };
     } else if (content instanceof EmbedBuilder) {
       return { embeds: [content] };
-    } else if (content instanceof Array<EmbedBuilder>) {
+    } else if (Array.isArray(content)) {
       return { embeds: content };
     } else {
       return content;

@@ -28,7 +28,6 @@ export class AnimeCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'anime',
     description: 'get information about anime',
-    dm_permission: true,
     options: [
       {
         name: 'search',

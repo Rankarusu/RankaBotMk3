@@ -7,7 +7,12 @@ import {
   GuildMember,
   PermissionsString,
 } from 'discord.js';
-import { Command, CommandCategory, CommandDeferType } from '..';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '..';
 import { InvalidKickTargetError, UnkickableUserError } from '../../models';
 import { EmbedUtils, InteractionUtils } from '../../utils';
 
@@ -17,7 +22,7 @@ export class KickCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'kick',
     description: 'kick a user from the server',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'user',

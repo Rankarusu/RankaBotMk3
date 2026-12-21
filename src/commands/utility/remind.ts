@@ -25,7 +25,6 @@ export class RemindCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'remind',
     description: 'remind yourself of something after a certain amount of time.',
-    dm_permission: true,
     default_member_permissions: undefined,
     options: [
       {

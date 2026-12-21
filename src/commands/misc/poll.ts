@@ -4,13 +4,18 @@ import {
 } from 'discord-api-types/v10';
 import { ChatInputCommandInteraction, PermissionsString } from 'discord.js';
 import { Poll } from '../../models';
-import { Command, CommandCategory, CommandDeferType } from '../command';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '../command';
 
 export class PollCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'poll',
     description: 'start a poll with up to 10 options',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'question',

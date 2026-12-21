@@ -10,7 +10,6 @@ export class BofhCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'bofh',
     description: 'generate a bastard-operator-from-hell™-like excuse',
-    dm_permission: true,
   };
 
   // cooldown?: RateLimiter;

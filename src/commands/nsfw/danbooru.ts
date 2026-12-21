@@ -10,7 +10,12 @@ import {
 } from '../../models';
 import { ClientUtils, EmbedUtils, InteractionUtils } from '../../utils';
 import { RequestUtils } from '../../utils/request-utils';
-import { Command, CommandCategory, CommandDeferType } from '../command';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '../command';
 
 const limit = 100;
 const url = 'https://danbooru.donmai.us/posts.json';
@@ -19,7 +24,7 @@ export class DanbooruCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'danbooru',
     description: 'browse danbooru',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'tag-01',

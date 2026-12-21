@@ -110,14 +110,19 @@ class AniList extends Scheduler {
 
   public async searchMedia(title: string): Promise<AniListSearchItem> {
     const data = await axios
-      .post(url, {
-        headers: {
-          Accept: 'application/json',
-          'User-Agent': 'axios',
+      .post(
+        url,
+        {
+          query: searchQuery,
+          variables: { search: title, format: MediaFormat.TV },
         },
-        query: searchQuery,
-        variables: { search: title, format: MediaFormat.TV },
-      })
+        {
+          headers: {
+            Accept: 'application/json',
+            'User-Agent': 'axios',
+          },
+        }
+      )
       .then((res) => {
         return res.data.data.Page.media[0];
       });
@@ -144,14 +149,19 @@ class AniList extends Scheduler {
     end: number
   ): Promise<AniListAiringScheduleItem[]> {
     const data = await axios
-      .post(url, {
-        headers: {
-          Accept: 'application/json',
-          'User-Agent': 'axios',
+      .post(
+        url,
+        {
+          query: scheduleQuery,
+          variables: { start, end },
         },
-        query: scheduleQuery,
-        variables: { start, end },
-      })
+        {
+          headers: {
+            Accept: 'application/json',
+            'User-Agent': 'axios',
+          },
+        }
+      )
       .then((res) => {
         const entries = res.data.data.Page.airingSchedules.filter(
           (entry: AniListAiringScheduleItem) =>

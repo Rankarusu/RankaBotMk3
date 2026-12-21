@@ -10,7 +10,12 @@ import {
 } from '../../models';
 import { ClientUtils, EmbedUtils, InteractionUtils } from '../../utils';
 import { RequestUtils } from '../../utils/request-utils';
-import { Command, CommandCategory, CommandDeferType } from '../command';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '../command';
 
 const limit = 100;
 const url = `https://api.rule34.xxx/index.php?page=dapi&s=post&q=index&`;
@@ -19,7 +24,7 @@ export class Rule34Command extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'rule34',
     description: 'browse rule34',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'tag-01',
@@ -96,6 +101,9 @@ export class Rule34Command extends Command {
   public requireClientPerms: PermissionsString[] = ['SendMessages'];
 
   public nsfw?: boolean = true;
+
+  // rule34.xxx now requires an api key and user id.
+  public enabled = false;
 
   public async execute(
     interaction: ChatInputCommandInteraction

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable require-await */
 import {
   ApplicationCommandOptionType,
@@ -12,7 +11,6 @@ export class TestCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'test',
     description: 'test',
-    dm_permission: true,
     default_member_permissions: undefined,
     options: [
       {

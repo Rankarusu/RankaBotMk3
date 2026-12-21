@@ -19,6 +19,7 @@ import {
   EvolutionDetail,
   Item,
   MainClient,
+  MemoryCache,
   Move,
   Nature,
   Pokemon,
@@ -122,7 +123,6 @@ export class DexCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'dex',
     description: 'get information about pokemon',
-    dm_permission: true,
     options: [
       {
         name: 'pokemon',
@@ -263,7 +263,7 @@ export class DexCommand extends Command {
   public requireClientPerms: PermissionsString[] = ['SendMessages'];
 
   private api = new MainClient({
-    cacheOptions: { maxAge: 24 * 60 * 60 * 1000 }, //cache requests for a day
+    cache: new MemoryCache({ ttl: 24 * 60 * 60 * 1000 }), //cache requests for a day
   });
 
   public async execute(
@@ -851,7 +851,10 @@ export class DexCommand extends Command {
       return entry.language.name === 'en';
     }).effect;
 
-    const cost = item.cost.toString();
+    const purchasePrice = item.prices.find(
+      (price) => price.purchase_price !== null
+    )?.purchase_price;
+    const cost = purchasePrice != null ? purchasePrice.toString() : 'N/A';
     const sprite = item.sprites.default;
 
     const attributes = item.attributes

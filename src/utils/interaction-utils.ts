@@ -13,6 +13,7 @@ import {
   Message,
   MessageComponentInteraction,
   MessageEditOptions,
+  MessageFlags,
   StringSelectMenuBuilder,
   ThreadChannel,
   User,
@@ -34,7 +35,7 @@ export class InteractionUtils {
   ): Promise<InteractionResponse> {
     try {
       return await interaction.deferReply({
-        ephemeral: hidden,
+        ...(hidden ? { flags: MessageFlags.Ephemeral } : {}),
       });
     } catch (error) {
       if (
@@ -66,18 +67,19 @@ export class InteractionUtils {
       if (interaction.deferred || interaction.replied) {
         return await interaction.followUp({
           ...options,
-          ephemeral: hidden,
+          ...(hidden ? { flags: MessageFlags.Ephemeral } : {}),
           components,
           files,
         });
       } else {
-        return await interaction.reply({
+        const response = await interaction.reply({
           ...options,
-          ephemeral: hidden,
-          fetchReply: true,
+          ...(hidden ? { flags: MessageFlags.Ephemeral } : {}),
+          withResponse: true,
           components,
           files,
         });
+        return response.resource?.message;
       }
     } catch (error) {
       if (
@@ -104,7 +106,7 @@ export class InteractionUtils {
       return { content };
     } else if (content instanceof EmbedBuilder) {
       return { embeds: [content] };
-    } else if (content instanceof Array<EmbedBuilder>) {
+    } else if (Array.isArray(content)) {
       return { embeds: content };
     } else {
       return content;
@@ -153,11 +155,12 @@ export class InteractionUtils {
         content
       ) as InteractionUpdateOptions;
 
-      return await intr.update({
+      const response = await intr.update({
         ...options,
         components,
-        fetchReply: true,
+        withResponse: true,
       });
+      return response.resource?.message;
     } catch (error) {
       if (
         error instanceof DiscordAPIError &&

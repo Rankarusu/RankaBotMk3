@@ -16,7 +16,12 @@ import {
   InteractionUtils,
   RedditUtils,
 } from '../../utils';
-import { Command, CommandCategory, CommandDeferType } from '../command';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '../command';
 
 const subredditPattern = new RegExp(/^[a-zA-Z0-9]\w{2,20}$/);
 /* 3 to 21 upper or lowercase Latin characters, digits, or underscores 
@@ -31,7 +36,7 @@ export class RedditCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'reddit',
     description: 'browse for posts of a specific subreddit',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'subreddit',

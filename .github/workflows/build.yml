@@ -14,13 +14,13 @@ jobs:
     env:
       DB_PASSWORD: test
 
-    container: node:lts
+    container: node:24
     # Service containers to run with `container-job`
     services:
       # Label used to access the service container
       db:
         # Docker Hub image
-        image: postgres
+        image: postgres:18
         # Provide the password for postgres
         env:
           POSTGRES_PASSWORD: test
@@ -32,19 +32,22 @@ jobs:
           --health-retries 5
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # Shallow clones should be disabled for a better relevancy of analysis
       - name: Create config.json
         id: create-json
-        uses: jsdaniell/create-json@v1.2.2
+        uses: jsdaniell/create-json@v1.2.4
         with:
           name: 'config.json'
           json: ${{ secrets.CONFIG }}
           dir: 'config/'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
 
       - name: Generate Prisma Client
         run: npm run prisma:gen
@@ -61,7 +64,7 @@ jobs:
         run: npm run test:ci
 
       - name: SonarCloud Scan
-        uses: SonarSource/sonarcloud-github-action@master
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Needed to get PR information, if any
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

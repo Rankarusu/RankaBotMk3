@@ -5,9 +5,29 @@ import {
   APICommunicationError,
   InvalidSubredditError,
   PrivateSubredditError,
+  RedditListingWrapper,
+  RedditPost,
 } from '../../../src/models';
 import { InteractionUtils, RedditUtils } from '../../../src/utils';
 import { CommandTestHelper } from '../helper';
+
+const createListing = (postCount: number): RedditListingWrapper => ({
+  kind: 'Listing',
+  data: {
+    dist: postCount,
+    children: Array.from({ length: postCount }, (_, index) => ({
+      kind: 't3',
+      data: {
+        id: `post-${index}`,
+        subreddit: 'testsubreddit',
+        title: `Post ${index}`,
+        url: 'https://example.com/image.png',
+        stickied: index < 2,
+        permalink: `/r/testsubreddit/comments/post-${index}`,
+      } as RedditPost,
+    })),
+  },
+});
 
 describe('Reddit', () => {
   const helper = new CommandTestHelper(new RedditCommand());
@@ -102,6 +122,9 @@ describe('Reddit', () => {
   describe.each(validInputs)('valid inputs', (input) => {
     beforeEach(() => {
       helper.setInput(input);
+      jest
+        .spyOn(RedditUtils, 'fetchPosts')
+        .mockResolvedValue(createListing(30));
     });
 
     it('should not send an error with proper input', async () => {
@@ -116,6 +139,7 @@ describe('Reddit', () => {
 
   it('should throw an error when the subreddit was not found', async () => {
     helper.setInput(inexistentSubReddit);
+    jest.spyOn(RedditUtils, 'fetchPosts').mockRejectedValueOnce(new Error());
     await helper.executeWithError(new APICommunicationError());
   });
 
@@ -135,6 +159,9 @@ describe('Reddit', () => {
     'should group messages and send them in bulk',
     async (input) => {
       helper.setInput(input);
+      jest
+        .spyOn(RedditUtils, 'fetchPosts')
+        .mockResolvedValue(createListing(30));
       await helper.executeInstance();
       expect(InteractionUtils.send).toHaveBeenCalledTimes(
         Math.ceil((input[1].value as number) / 5)

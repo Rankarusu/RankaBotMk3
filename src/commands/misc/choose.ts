@@ -11,7 +11,6 @@ export class ChooseCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'choose',
     description: 'like eightball but less vague',
-    dm_permission: true,
     options: [
       {
         name: 'options',

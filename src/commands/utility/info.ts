@@ -12,7 +12,6 @@ export class InfoCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'info',
     description: 'display information about me',
-    dm_permission: true,
   };
 
   // cooldown?: RateLimiter;

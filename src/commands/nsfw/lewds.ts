@@ -11,14 +11,19 @@ import {
   EmbedUtils,
   InteractionUtils,
 } from '../../utils';
-import { Command, CommandCategory, CommandDeferType } from '../command';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '../command';
 
 export class LewdsCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'lewds',
     description:
       'a stream of carefully selected pieces of art for cultured people',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'amount',
@@ -42,6 +47,9 @@ export class LewdsCommand extends Command {
   public requireClientPerms: PermissionsString[] = ['SendMessages'];
 
   public nsfw?: boolean = true;
+
+  // reddit no longer serves anonymous json requests.
+  public enabled = false;
 
   public async execute(
     interaction: ChatInputCommandInteraction

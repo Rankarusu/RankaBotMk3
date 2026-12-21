@@ -1,20 +1,27 @@
 /* eslint-disable @typescript-eslint/dot-notation */
 import { LewdsCommand } from '../../../src/commands';
-import { NoLewdsAvailableWarning } from '../../../src/models';
+import { NoLewdsAvailableWarning, RedditPost } from '../../../src/models';
 import { lewds } from '../../../src/services';
 import { InteractionUtils } from '../../../src/utils';
 import { CommandTestHelper } from '../helper';
 
 const input = [{ name: 'amount', type: 10, value: 10 }];
 
+const createLewds = (count: number): RedditPost[] =>
+  Array.from(
+    { length: count },
+    (_, index) =>
+      ({
+        id: `post-${index}`,
+        subreddit: 'testsubreddit',
+        title: `Lewd ${index}`,
+        url: 'https://example.com/image.png',
+        permalink: `/r/testsubreddit/comments/post-${index}`,
+      } as RedditPost)
+  );
+
 describe('Lewds', () => {
   const helper = new CommandTestHelper(new LewdsCommand());
-
-  beforeAll(async () => {
-    // we start and stop the service so we have data to work with
-    await lewds.start();
-    lewds.stop();
-  });
 
   beforeEach(() => {
     helper.resetInput();
@@ -30,12 +37,14 @@ describe('Lewds', () => {
 
   it('should not throw an error on valid input', async () => {
     helper.setInput(input);
+    jest.spyOn(lewds, 'getLewdsFromStash').mockReturnValue(createLewds(10));
 
     await helper.executeWithoutError();
   });
 
   it('should call InteractionUtils.send on valid input', async () => {
     helper.setInput(input);
+    jest.spyOn(lewds, 'getLewdsFromStash').mockReturnValue(createLewds(10));
 
     await helper.executeInstance();
     helper.expectSend();
@@ -43,6 +52,7 @@ describe('Lewds', () => {
 
   it('should group messages and send them in chunks', async () => {
     helper.setInput(input);
+    jest.spyOn(lewds, 'getLewdsFromStash').mockReturnValue(createLewds(10));
 
     await helper.executeInstance();
     expect(InteractionUtils.send).toHaveBeenCalledTimes(

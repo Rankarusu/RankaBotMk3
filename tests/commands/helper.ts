@@ -32,13 +32,13 @@ export class CommandTestHelper {
     await expect(
       this.commandInstance.execute(this.interaction)
       //because JS is dumb, we have to check the error message instead of the object.
-    ).rejects.toThrowError(error.message);
+    ).rejects.toThrow(error.message);
   }
 
   public async executeWithoutError() {
     await expect(
       this.commandInstance.execute(this.interaction)
-    ).resolves.not.toThrowError();
+    ).resolves.not.toThrow();
   }
 
   public setInput(input: CommandInteractionOption[]) {

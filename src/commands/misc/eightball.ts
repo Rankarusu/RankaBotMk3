@@ -35,7 +35,6 @@ export class EightballCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'eightball',
     description: 'ask a digital ball for advice',
-    dm_permission: true,
     options: [
       {
         name: 'question',

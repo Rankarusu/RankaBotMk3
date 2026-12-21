@@ -1,6 +1,11 @@
-import { RESTPostAPIChatInputApplicationCommandsJSONBody } from 'discord-api-types/v10';
+import {
+  InteractionContextType,
+  RESTPostAPIChatInputApplicationCommandsJSONBody,
+} from 'discord-api-types/v10';
 import { ChatInputCommandInteraction, PermissionsString } from 'discord.js';
 import { RateLimiter } from 'discord.js-rate-limiter';
+
+export const GUILD_ONLY_CONTEXTS = [InteractionContextType.Guild];
 
 export abstract class Command {
   id?: string;
@@ -12,6 +17,9 @@ export abstract class Command {
   note?: string;
 
   developerOnly?: boolean;
+
+  // disabled commands are neither registered with discord nor handled, e.g. when their api is gone.
+  enabled = true;
 
   cooldown?: RateLimiter;
 

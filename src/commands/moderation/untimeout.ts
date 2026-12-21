@@ -9,13 +9,18 @@ import {
 } from 'discord.js';
 import { NotTimedOutWarning } from '../../models';
 import { EmbedUtils, InteractionUtils } from '../../utils';
-import { Command, CommandCategory, CommandDeferType } from '../command';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '../command';
 
 export class UntimeoutCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'untimeout',
     description: 'enable text communication for a user again',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'user',

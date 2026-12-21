@@ -11,13 +11,18 @@ import {
 } from 'discord.js';
 import { MessageDeleteError } from '../../models';
 import { EmbedUtils, InteractionUtils } from '../../utils';
-import { Command, CommandCategory, CommandDeferType } from '../command';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '../command';
 
 export class PurgeCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'purge',
     description: 'delete the last x messages in the channel',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'amount',

@@ -9,7 +9,12 @@ import {
 } from 'discord.js';
 import { hugs } from '../../static/hugs.json';
 import { EmbedUtils, InteractionUtils } from '../../utils';
-import { Command, CommandCategory, CommandDeferType } from '../command';
+import {
+  Command,
+  CommandCategory,
+  CommandDeferType,
+  GUILD_ONLY_CONTEXTS,
+} from '../command';
 
 const Config = require('../../../config/config.json');
 
@@ -17,7 +22,7 @@ export class HugCommand extends Command {
   public metadata: RESTPostAPIChatInputApplicationCommandsJSONBody = {
     name: 'hug',
     description: 'display your affinity to a user by hugging them',
-    dm_permission: false,
+    contexts: GUILD_ONLY_CONTEXTS,
     options: [
       {
         name: 'user',

@@ -1,4 +1,3 @@
-import { AddUndefinedToPossiblyUndefinedPropertiesOfInterface } from 'discord-api-types/utils/internals';
 import {
   APIApplicationCommandOption,
   ApplicationCommandOptionType,
@@ -24,7 +23,6 @@ export class HelpCommand extends Command {
     name: 'help',
     description:
       'get an overview of all commands or further details on a specific one',
-    dm_permission: true,
     default_member_permissions: undefined,
     options: [
       {
@@ -155,9 +153,7 @@ export class HelpCommand extends Command {
     return tree.toString();
   }
 
-  private getBranch(
-    option: AddUndefinedToPossiblyUndefinedPropertiesOfInterface<APIApplicationCommandOption>
-  ): AsciiTree {
+  private getBranch(option: APIApplicationCommandOption): AsciiTree {
     if (
       !(
         option.type === ApplicationCommandOptionType.Subcommand ||
@@ -171,9 +167,7 @@ export class HelpCommand extends Command {
       );
       if (option.options) {
         const children = option.options.map(
-          (
-            subOption: AddUndefinedToPossiblyUndefinedPropertiesOfInterface<APIApplicationCommandOption>
-          ) => {
+          (subOption: APIApplicationCommandOption) => {
             return this.getBranch(subOption);
           }
         );

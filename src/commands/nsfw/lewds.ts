@@ -48,6 +48,9 @@ export class LewdsCommand extends Command {
 
   public nsfw?: boolean = true;
 
+  // reddit no longer serves anonymous json requests.
+  public enabled = false;
+
   public async execute(
     interaction: ChatInputCommandInteraction
   ): Promise<void> {

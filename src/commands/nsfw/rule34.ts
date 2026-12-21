@@ -102,6 +102,9 @@ export class Rule34Command extends Command {
 
   public nsfw?: boolean = true;
 
+  // rule34.xxx now requires an api key and user id.
+  public enabled = false;
+
   public async execute(
     interaction: ChatInputCommandInteraction
   ): Promise<void> {

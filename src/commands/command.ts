@@ -18,6 +18,9 @@ export abstract class Command {
 
   developerOnly?: boolean;
 
+  // disabled commands are neither registered with discord nor handled, e.g. when their api is gone.
+  enabled = true;
+
   cooldown?: RateLimiter;
 
   nsfw?: boolean;

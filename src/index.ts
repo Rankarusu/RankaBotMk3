@@ -57,7 +57,6 @@ import {
   aniList,
   Db,
   ExpScheduler,
-  lewds,
   Logger,
   ReminderScheduler,
 } from './services';
@@ -116,7 +115,9 @@ export function getCommandList() {
     new UnbanCommand(),
     new UntimeoutCommand(),
     new UwuifyCommand(),
-  ].sort((a, b) => (a.metadata.name < b.metadata.name ? -1 : 1));
+  ]
+    .filter((command) => command.enabled)
+    .sort((a, b) => (a.metadata.name < b.metadata.name ? -1 : 1));
 
   helpCommand.commands = commands;
 
@@ -214,7 +215,7 @@ async function start(): Promise<void> {
     new ActivityScheduler(client),
     new ExpScheduler(client),
     aniList,
-    lewds,
+    // lewds scheduler disabled together with the lewds command (reddit requires auth now)
   ];
 
   schedulers.forEach((scheduler) => scheduler.start());
